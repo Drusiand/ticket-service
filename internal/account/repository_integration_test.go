@@ -131,7 +131,7 @@ func GetAccountRows(ctx context.Context, t *testing.T, pool *pgxpool.Pool) ([]Ro
 	return aRows, nil
 }
 
-func TestRegisterUser(t *testing.T) {
+func TestRepo_RegisterUser(t *testing.T) {
 	initCtx, cancel := context.WithTimeout(t.Context(), 1*time.Minute)
 	defer cancel()
 	pgContainer, err := CreatePostgresContainer(initCtx, t)
