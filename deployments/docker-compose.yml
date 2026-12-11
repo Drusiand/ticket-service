@@ -1,4 +1,5 @@
 
+name: ticket-service
 services:
   ticket-service:
     build:

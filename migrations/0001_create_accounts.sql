@@ -2,8 +2,9 @@
 CREATE TABLE account (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name VARCHAR NOT NULL,
-    email VARCHAR NOT NULL UNIQUE,
-    password_hash VARCHAR NOT NULL
+    email VARCHAR NOT NULL,
+    password_hash VARCHAR NOT NULL,
+    CONSTRAINT unique_email UNIQUE(email)
 );
 
 CREATE TABLE role (
@@ -12,7 +13,7 @@ CREATE TABLE role (
 );
 
 INSERT INTO role(name) VALUES
-    -- ('admin'),
+    ('admin'),
     ('user'),
     ('controller');
 
